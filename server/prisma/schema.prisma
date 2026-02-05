@@ -1,0 +1,26 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"  // CHANGED from "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+
+model User {
+  id       Int    @id @default(autoincrement())
+  email    String @unique
+  password String // Hashed [cite: 16]
+  tasks    Task[]
+}
+
+model Task {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  status      String   @default("PENDING") // Filtering requirement [cite: 22]
+  userId      Int
+  user        User     @relation(fields: [userId], references: [id])
+}
